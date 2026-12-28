@@ -1,0 +1,502 @@
+{
+  "version": "2.0.0",
+  "trained_on": "PetFinder Adoption Prediction starter dataset (train.csv)",
+  "target": "P(AdoptionSpeed >= 3)",
+  "target_definition": "AdoptionSpeed 3 = adopted in 31-90 days, 4 = not adopted after 100 days; label = not adopted within 30 days",
+  "intercept": -0.9148470916949807,
+  "numeric_terms": {
+    "age_months_log1p": {
+      "mean": 1.7849753258360535,
+      "std": 1.0200757751474474,
+      "coef": 0.4352651671560311,
+      "transform": "log1p, then (x-mean)/std"
+    },
+    "fee_log1p": {
+      "mean": 0.6793403010901291,
+      "std": 1.6540784544684755,
+      "coef": 0.07139941165927599,
+      "transform": "log1p, then (x-mean)/std"
+    },
+    "quantity_log1p": {
+      "mean": 0.8620910570313381,
+      "std": 0.35582216863893423,
+      "coef": 0.14034713962852516,
+      "transform": "log1p, then (x-mean)/std"
+    },
+    "photo_amt_log1p": {
+      "mean": 1.4039799860996545,
+      "std": 0.5885111046263541,
+      "coef": 0.007283099370542048,
+      "transform": "log1p, then (x-mean)/std"
+    },
+    "description_words_log1p": {
+      "mean": 3.6883655330819214,
+      "std": 1.0450364790109485,
+      "coef": -0.09379704249877084,
+      "transform": "log1p, then (x-mean)/std"
+    }
+  },
+  "coefficients": {
+    "species_cat": 0.9952821888154285,
+    "size_medium": 0.3992671357505238,
+    "size_large": 0.03528190634554557,
+    "sex_spayed_female": 0.34731012341239037,
+    "sex_intact_male": -0.46269154429184156,
+    "sex_intact_female": -0.08887826336871436,
+    "sex_unknown": -0.021126695523722094,
+    "coat_light": -0.190139089752262,
+    "coat_mixed": -0.017270400332334325,
+    "health_needs_1": 0.3510637820480067,
+    "health_needs_2": 0.7529655061855651,
+    "mixed_breed": 1.3819765618963633,
+    "fur_medium": -0.21736095390314777,
+    "fur_long": -0.6910789291809621,
+    "vaccinated_no": -0.1951946111439801,
+    "vaccinated_not_sure": -0.03287694038491198,
+    "dewormed_no": 0.03230027903688512,
+    "dewormed_not_sure": 0.027566302025530905,
+    "no_photo": 0.6409829861225104,
+    "has_video": 0.00819056481305005,
+    "fee_free": -0.041935853246892446,
+    "litter": 0.0665866312666199,
+    "desc_short": -0.048199542505547414
+  },
+  "interactions": {
+    "cat_x_medium": -0.0472431630007341,
+    "cat_x_large": 0.156265929608204,
+    "cat_x_age": 0.14772903978336444,
+    "medium_x_age": 0.3325472877708029,
+    "large_x_age": 0.34434171247103745,
+    "cat_x_health_needs_1": 0.05755496233726938,
+    "cat_x_health_needs_2": 0.6297059754143685,
+    "cat_x_spayed_female": -0.332151947510559,
+    "cat_x_intact_male": 0.1423553463110231,
+    "cat_x_intact_female": -0.12488310127302786,
+    "cat_x_unknown": -0.015887901394282457,
+    "agebin_lt2mo": 0.217508810920561,
+    "cat_x_agebin_lt2mo": 0.21265513649266427,
+    "agebin_2to6mo": 0.2316544586145084,
+    "cat_x_agebin_2to6mo": 0.10910047901616918,
+    "agebin_6to12mo": 0.3436089612253854,
+    "cat_x_agebin_6to12mo": 0.08356272104521395,
+    "agebin_2to5y": -0.3537803716860722,
+    "cat_x_agebin_2to5y": -0.1976348331857376,
+    "agebin_5yplus": -0.747425650927506,
+    "cat_x_agebin_5yplus": -0.729464633672028,
+    "cat_x_no_photo": 0.5438950322820991,
+    "cat_x_vaccinated_no": 0.08019656279418427,
+    "cat_x_fur_long": -0.15118694145626543,
+    "cat_x_mixed_breed": -1.5252363787131178,
+    "young_x_no_photo": 0.32814110207099234
+  },
+  "age_bins": {
+    "edges_months": [
+      0,
+      2,
+      6,
+      12,
+      24,
+      60
+    ],
+    "labels": [
+      "lt2mo",
+      "2to6mo",
+      "6to12mo",
+      "1to2y",
+      "2to5y",
+      "5yplus"
+    ],
+    "reference": "1to2y",
+    "note": "bin = [edge_i, edge_{i+1}); last bin >= 60 months"
+  },
+  "age_center": 2.5649493574615367,
+  "reference_levels": {
+    "species": "dog",
+    "size": "small",
+    "sex_neutered": "neutered_male",
+    "coat": "dark",
+    "health_needs": 0,
+    "mixed_breed": 0,
+    "fur_length": "short",
+    "vaccinated": "yes",
+    "dewormed": "yes"
+  },
+  "form_fields": [
+    {
+      "name": "species",
+      "type": "enum",
+      "values": [
+        "dog",
+        "cat"
+      ]
+    },
+    {
+      "name": "age_months",
+      "type": "number",
+      "min": 0,
+      "notes": "age in months (starter Age); capped at 240 in the model"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "notes": "MaturitySize 1/2/3; 4 extra-large merged into large"
+    },
+    {
+      "name": "sex_neutered",
+      "type": "enum",
+      "values": [
+        "neutered_male",
+        "spayed_female",
+        "intact_male",
+        "intact_female",
+        "unknown"
+      ],
+      "notes": "Gender x Sterilized; unknown = mixed group or not sure"
+    },
+    {
+      "name": "coat",
+      "type": "enum",
+      "values": [
+        "dark",
+        "light",
+        "mixed"
+      ],
+      "notes": "from Color1/Color2 codebook mapping (see MODEL-CARD)"
+    },
+    {
+      "name": "health_needs",
+      "type": "enum",
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "notes": "Health 1 healthy->0, 2 minor injury->1, 3 serious injury->2"
+    },
+    {
+      "name": "mixed_breed",
+      "type": "enum",
+      "values": [
+        0,
+        1
+      ],
+      "notes": "Breed2 != 0 or Breed1 is Mixed Breed (307)"
+    },
+    {
+      "name": "fur_length",
+      "type": "enum",
+      "values": [
+        "short",
+        "medium",
+        "long"
+      ]
+    },
+    {
+      "name": "vaccinated",
+      "type": "enum",
+      "values": [
+        "yes",
+        "no",
+        "not_sure"
+      ]
+    },
+    {
+      "name": "dewormed",
+      "type": "enum",
+      "values": [
+        "yes",
+        "no",
+        "not_sure"
+      ]
+    },
+    {
+      "name": "quantity",
+      "type": "integer",
+      "min": 1,
+      "notes": "number of pets in the listing"
+    },
+    {
+      "name": "fee",
+      "type": "number",
+      "min": 0,
+      "notes": "adoption fee (RM)"
+    },
+    {
+      "name": "photo_amt",
+      "type": "integer",
+      "min": 0
+    },
+    {
+      "name": "video_amt",
+      "type": "integer",
+      "min": 0
+    },
+    {
+      "name": "description_words",
+      "type": "integer",
+      "min": 0,
+      "notes": "word count of the listing description"
+    }
+  ],
+  "metrics": {
+    "cv_auc_mean": 0.6848286240473513,
+    "cv_auc_std": 0.011379699104533068,
+    "cv_logloss_mean": 0.6402010882975019,
+    "cv_brier_mean": 0.2243892131211565,
+    "holdout_auc": 0.6949851184916751,
+    "holdout_logloss": 0.6346694390037608,
+    "n_train": 14993,
+    "prevalence_long_stay": 0.4972987394117255
+  },
+  "example": {
+    "input": {
+      "species": "dog",
+      "age_months": 96,
+      "size": "large",
+      "sex_neutered": "neutered_male",
+      "coat": "mixed",
+      "health_needs": 2,
+      "mixed_breed": 1,
+      "fur_length": "medium",
+      "vaccinated": "yes",
+      "dewormed": "yes",
+      "quantity": 1,
+      "fee": 0,
+      "photo_amt": 2,
+      "video_amt": 0,
+      "description_words": 40
+    },
+    "probability": 0.8820308112109136
+  },
+  "trained_date": "2026-12-28",
+  "formula": "feature[] built from form fields as in MODEL-CARD.md (numeric log1p terms; base dummies; interactions with age_c=log1p(age_months)-log1p(12); age-bin dummies reference 1to2y; no_photo/has_video/fee_free/litter/desc_short derived dummies). z = intercept + sum(numeric_terms[k].coef*(feature[k]-mean)/std) + sum(coefficients[k]*feature[k]) + sum(interactions[k]*feature[k]); p = 1/(1+exp(-z)); score = round(100*p)",
+  "data": {
+    "source": "PetFinder Adoption Prediction starter dataset (train.csv)",
+    "starter_file": "data/train.csv",
+    "rows": 14993,
+    "adoption_speed_distribution": {
+      "0": 410,
+      "1": 3090,
+      "2": 4037,
+      "3": 3259,
+      "4": 4197
+    },
+    "target": "long_stay = AdoptionSpeed >= 3 (not adopted within 30 days)",
+    "colour_mapping": "competition codebook 1 Black,2 Brown (dark); 3 Golden,4 Yellow,5 Cream,7 White (light); 6 Gray (mixed); ColorLabels.csv not available in workspace - awaiting label-file verification",
+    "state_labels": "StateLabels.csv not available; State not a feature",
+    "intake_type": "not present in starter data; dropped from the model",
+    "breed_labels_file": "data/BreedLabels.csv",
+    "breed_labels_rows": 307,
+    "top_breeds": {
+      "Mixed Breed": 5927,
+      "Domestic Short Hair": 3634,
+      "Domestic Medium Hair": 1258,
+      "Tabby": 342,
+      "Domestic Long Hair": 296,
+      "Siamese": 264,
+      "Persian": 221,
+      "Labrador Retriever": 205,
+      "Shih Tzu": 190,
+      "Poodle": 167
+    }
+  },
+  "baselines": {
+    "majority": {
+      "auc": 0.5,
+      "logloss": 0.6931325868714215,
+      "brier": 0.2499927031912342
+    },
+    "age_species_rule": {
+      "auc_mean": 0.6165774165925703,
+      "logloss_mean": 0.6777920860782234,
+      "brier_mean": 0.24225574045554982,
+      "auc_std": 0.009992714237559272,
+      "logloss_std": 0.002692573463114296,
+      "brier_std": 0.0013074131751176997
+    }
+  },
+  "main_effects_only_logistic": {
+    "auc_mean": 0.6588350630477595,
+    "logloss_mean": 0.6541500504206574,
+    "brier_mean": 0.23100611629417575,
+    "auc_std": 0.012537408892867618,
+    "logloss_std": 0.00728343969741546,
+    "brier_std": 0.0032995670351128334
+  },
+  "gbm_comparison": {
+    "auc_mean": 0.6918464971542717,
+    "logloss_mean": 0.6348042547866923,
+    "brier_mean": 0.22211669961713004,
+    "auc_std": 0.012235373056020597,
+    "logloss_std": 0.00781713696885117,
+    "brier_std": 0.003586914996251421
+  },
+  "holdout": {
+    "logistic": {
+      "auc": 0.6949851184916751,
+      "logloss": 0.6346694390037608,
+      "brier": 0.22159448198094756
+    },
+    "hist_gbm": {
+      "auc": 0.7029544641856443,
+      "logloss": 0.6276167693044812,
+      "brier": 0.21885398656459135
+    },
+    "n_test": 2999
+  },
+  "sensitivity_target_eq4": {
+    "target": "AdoptionSpeed == 4",
+    "prevalence": 0.2799306342960048,
+    "auc_mean": 0.7411095425847833,
+    "logloss_mean": 0.5187099024056162,
+    "brier_mean": 0.17237284904599584,
+    "auc_std": 0.008794231580298914,
+    "logloss_std": 0.006216214783886752,
+    "brier_std": 0.0023849872183656444
+  },
+  "score_percentiles_oof": {
+    "p50": 48.20347739595672,
+    "p75": 61.280287577101944,
+    "p90": 73.61444017234562,
+    "p95": 78.9689376547982,
+    "p99": 85.85828669661271
+  },
+  "calibration_oof": {
+    "ece": 0.008667467451803992,
+    "slope": 0.9601045621680103,
+    "intercept": -0.0010490973004124466,
+    "bins": [
+      {
+        "n": 1500,
+        "mean_pred": 0.2383,
+        "observed": 0.246
+      },
+      {
+        "n": 1499,
+        "mean_pred": 0.3229,
+        "observed": 0.3249
+      },
+      {
+        "n": 1499,
+        "mean_pred": 0.3728,
+        "observed": 0.3669
+      },
+      {
+        "n": 1499,
+        "mean_pred": 0.4159,
+        "observed": 0.4163
+      },
+      {
+        "n": 1500,
+        "mean_pred": 0.4599,
+        "observed": 0.444
+      },
+      {
+        "n": 1499,
+        "mean_pred": 0.5078,
+        "observed": 0.5264
+      },
+      {
+        "n": 1499,
+        "mean_pred": 0.5575,
+        "observed": 0.5577
+      },
+      {
+        "n": 1499,
+        "mean_pred": 0.6136,
+        "observed": 0.6177
+      },
+      {
+        "n": 1499,
+        "mean_pred": 0.6874,
+        "observed": 0.6978
+      },
+      {
+        "n": 1500,
+        "mean_pred": 0.797,
+        "observed": 0.7753
+      }
+    ]
+  },
+  "fairness_oof": {
+    "species": {
+      "cat": {
+        "n": 6861,
+        "prevalence": 0.4508089199825098,
+        "mean_score": 0.45063193062899753,
+        "auc": 0.6676283186539291,
+        "brier": 0.2269974818904722
+      },
+      "dog": {
+        "n": 8132,
+        "prevalence": 0.5365223807181505,
+        "mean_score": 0.5367082378946488,
+        "auc": 0.6888735244217897,
+        "brier": 0.22218795264577867
+      }
+    },
+    "age_group": {
+      "<1y": {
+        "n": 12211,
+        "prevalence": 0.47424453361723035,
+        "mean_score": 0.4721139402072925,
+        "auc": 0.6715021321623251,
+        "brier": 0.2272183411392111
+      },
+      "1-3y": {
+        "n": 1824,
+        "prevalence": 0.6206140350877193,
+        "mean_score": 0.6224439029077431,
+        "auc": 0.7043355154312794,
+        "brier": 0.20651424994131642
+      },
+      "3-7y": {
+        "n": 817,
+        "prevalence": 0.5495716034271726,
+        "mean_score": 0.578641056374459,
+        "auc": 0.6932313353345598,
+        "brier": 0.22263960658292348
+      },
+      "7y+": {
+        "n": 141,
+        "prevalence": 0.5957446808510638,
+        "mean_score": 0.5902575941271795,
+        "auc": 0.6844193817878028,
+        "brier": 0.22071234073677798
+      }
+    },
+    "size": {
+      "large": {
+        "n": 1293,
+        "prevalence": 0.4802784222737819,
+        "mean_score": 0.48024320399779075,
+        "auc": 0.6806837569971628,
+        "brier": 0.2255668655345866
+      },
+      "medium": {
+        "n": 10305,
+        "prevalence": 0.5175157690441533,
+        "mean_score": 0.517387104060887,
+        "auc": 0.6909234937099096,
+        "brier": 0.22260841322216862
+      },
+      "small": {
+        "n": 3395,
+        "prevalence": 0.44241531664212075,
+        "mean_score": 0.4429067736342425,
+        "auc": 0.6511100184786195,
+        "brier": 0.2293444768115859
+      }
+    }
+  },
+  "triage_top_decile_oof": {
+    "top_decile_precision": 0.7751834556370913,
+    "top_decile_recall": 0.15584763948497854,
+    "lift_vs_prevalence": 1.5587882980642316
+  }
+}

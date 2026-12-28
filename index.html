@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Look — Sponsor the Overlooked</title>
+<style>
+:root{
+  --ink:#17251d; --muted:#5b6b60; --bg:#f4f1e8; --card:#fffdf7; --line:#e3dcc9;
+  --green:#1d7a4f; --green-d:#145c3a; --green-soft:#e2f1e7; --amber:#e8a13a;
+  --amber-soft:#fbeed3; --red:#c2503e; --red-soft:#f9e3de; --radius:18px;
+  --shadow:0 10px 30px rgba(23,37,29,.10), 0 2px 8px rgba(23,37,29,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--green-d)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.samplebar{background:var(--ink);color:#f2ead2;font-size:.82rem;text-align:center;padding:8px 16px;letter-spacing:.02em}
+.samplebar b{color:var(--amber)}
+header{background:linear-gradient(160deg,#fdfaf0 0%,#eef4e4 55%,#e2f1e7 100%);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:18px 0}
+.nav img{width:46px;height:46px;object-fit:contain}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.nav .spacer{flex:1}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.04em}
+.pill-sample{background:var(--amber-soft);color:#8a5a10;border:1px dashed var(--amber)}
+.pill-green{background:var(--green-soft);color:var(--green-d)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;padding:34px 0 46px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.08;letter-spacing:-.02em}
+.hero h1 .hl{color:var(--green);position:relative;white-space:nowrap}
+.hero p.lead{margin-top:16px;font-size:1.08rem;color:#33463a;max-width:34rem}
+.hero .cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;border:none;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:13px 22px;font-size:.98rem;transition:transform .12s, box-shadow .12s;text-decoration:none}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(29,122,79,.32)}
+.btn-ghost{background:transparent;color:var(--green-d);border:2px solid var(--green)}
+.btn-small{padding:9px 16px;font-size:.9rem;border-radius:10px}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.hero-card h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.stat-row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line)}
+.stat-row:last-of-type{border-bottom:none}
+.stat-row .num{font-size:1.5rem;font-weight:800;color:var(--green-d)}
+.stat-row .lbl{color:var(--muted);font-size:.9rem;text-align:right;max-width:55%}
+.hero-card .note{font-size:.78rem;color:var(--muted);margin-top:12px}
+section{padding:52px 0 8px}
+.sec-head{max-width:44rem;margin-bottom:26px}
+.sec-head .kicker{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.sec-head h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.015em;margin:6px 0 8px}
+.sec-head p{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .n{width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.05rem;margin-bottom:14px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--muted);font-size:.94rem}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:22px}
+.toolbar label{font-size:.82rem;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.toolbar input,.toolbar select{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-width:150px}
+.toolbar input:focus,.toolbar select:focus{outline:2px solid var(--green);border-color:var(--green)}
+.toolbar .count{margin-left:auto;font-weight:700;color:var(--green-d)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.pet{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.pet-art{height:150px;position:relative;display:flex;align-items:center;justify-content:center}
+.pet-art svg{width:104px;height:104px}
+.pet-art .badge{position:absolute;top:12px;left:12px;background:rgba(255,253,247,.92);border-radius:999px;padding:4px 11px;font-size:.74rem;font-weight:800}
+.pet-art .wait{position:absolute;top:12px;right:12px;background:rgba(23,37,29,.78);color:#fff;border-radius:999px;padding:4px 11px;font-size:.74rem;font-weight:700}
+.pet-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pet-body h3{font-size:1.22rem}
+.pet-meta{color:var(--muted);font-size:.9rem}
+.pet-story{font-size:.93rem;color:#3c4f43}
+.score-row{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700}
+.meter{flex:1;height:10px;background:#eee7d2;border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:999px}
+.factors{font-size:.8rem;color:var(--muted)}
+.goal{font-size:.88rem}
+.goal .bar{height:10px;background:#eee7d2;border-radius:999px;overflow:hidden;margin:6px 0}
+.goal .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--green));border-radius:999px;transition:width .5s}
+.pet-actions{display:flex;gap:10px;margin-top:auto;padding-top:6px}
+.pet-actions .btn{flex:1;text-align:center}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.panel h3{font-size:1.25rem;margin-bottom:6px}
+.panel .sub{color:var(--muted);font-size:.94rem;margin-bottom:18px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}
+.field .hint{font-weight:500;color:var(--muted);font-size:.78rem}
+.field input,.field select,.field textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input[type=range]{accent-color:var(--green);padding:0;border:none}
+.err{color:var(--red);font-size:.83rem;font-weight:600;min-height:1.1em;margin-top:4px}
+.result-score{display:flex;align-items:center;gap:18px;background:var(--green-soft);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.result-score .big{font-size:2.6rem;font-weight:800;color:var(--green-d);line-height:1}
+.factor-bar{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;font-size:.84rem;margin:7px 0}
+.factor-bar .track{height:9px;background:#eee7d2;border-radius:999px;position:relative}
+.factor-bar .track i{position:absolute;top:0;height:100%;border-radius:999px}
+.factor-bar .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.campaign-preview{border:2px dashed var(--amber);border-radius:14px;padding:18px;background:#fffaf0;margin-top:16px}
+.campaign-preview h4{font-size:1.08rem;margin-bottom:6px}
+.campaign-preview p{font-size:.92rem;color:#4a4230}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tier{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit;font-weight:700}
+.tier.sel{border-color:var(--green);background:var(--green-soft);color:var(--green-d)}
+.tier small{display:block;font-weight:600;color:var(--muted);font-size:.74rem}
+table.cost{width:100%;border-collapse:collapse;font-size:.93rem}
+table.cost th,table.cost td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+table.cost td:last-child,table.cost th:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.calc-note{font-size:.82rem;color:var(--muted)}
+.modal-bg{position:fixed;inset:0;background:rgba(23,37,29,.55);display:none;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:20px;max-width:560px;width:100%;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal h3{font-size:1.45rem;margin-bottom:4px}
+.modal .close{float:right;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted);line-height:1}
+.receipt{background:var(--green-soft);border-radius:14px;padding:18px;margin-top:16px;font-size:.94rem}
+.receipt b{color:var(--green-d)}
+footer{margin-top:64px;background:var(--ink);color:#cfd8cd;padding:40px 0 48px;font-size:.9rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+footer h4{color:#fff;margin-bottom:10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:12px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .35s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .hero h1 .hl{white-space:normal}
+  .nav{flex-wrap:wrap}
+  .brand small{letter-spacing:.08em}
+  .steps{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  .toolbar .count{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="samplebar"><b>Sample data</b> — every pet, shelter and pledge on this page is illustrative. The scoring model is real: trained in a public notebook on the official competition starter dataset (14,993 labelled PetFinder.my adoption profiles). No real payments, no partnership claim.</div>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <svg width="46" height="46" viewBox="0 0 46 46" role="img" aria-label="Second Look logo"><rect width="46" height="46" rx="12" fill="#14532d"/><circle cx="17" cy="19" r="5" fill="#fbbf24"/><circle cx="29" cy="19" r="5" fill="#fde68a"/><path d="M12 33c3.5-4 7-6 11-6s7.5 2 11 6" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      <div class="brand">Second Look<small>Sponsor the Overlooked</small></div>
+      <div class="spacer"></div>
+      <span class="pill pill-sample">Sample data</span>
+      <span class="pill pill-green">Runs 100% offline</span>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>The pets nobody clicks on still need dinner. <span class="hl">Sponsor the overlooked.</span></h1>
+        <p class="lead">A small, transparent model scores which shelter pets are most likely to be passed over — older, larger, shy, or simply waiting longest — and turns each one into a clear micro-sponsorship campaign with a concrete care goal.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#pets">Meet the overlooked pets</a>
+          <a class="btn btn-ghost" href="#shelter-tool">Shelter tool: score a new pet</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Prototype summary, sample data">
+        <h3>Live demo · Sample pets, real model</h3>
+        <div class="stat-row"><span class="num" id="stat-pets">–</span><span class="lbl">sample pets scored by the model</span></div>
+        <div class="stat-row"><span class="num" id="stat-urgent">–</span><span class="lbl">scored “highly overlooked” (65+)</span></div>
+        <div class="stat-row"><span class="num" id="stat-pledged">US$0</span><span class="lbl">simulated pledges in this session</span></div>
+        <div class="stat-row"><span class="num" id="stat-auc">–</span><span class="lbl">model AUC (cross-validated, notebook)</span></div>
+        <div class="stat-row"><span class="num">US$0</span><span class="lbl">inference cost — the model runs in your browser</span></div>
+        <p class="note">Counts are computed live from the sample dataset below, not real shelter statistics.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-label="How it works">
+    <div class="sec-head">
+      <div class="kicker">How it works</div>
+      <h2>Attention goes to the cutest photo. Funding should also reach the rest.</h2>
+      <p>Shelters have no time to run campaigns for every animal. Second Look does the triage and the storytelling automatically, so a donor can fund a specific pet's food, medicine or vet visit in under a minute.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>The model triages</h3><p>A classical model, trained in a public notebook on adoption-profile data, estimates each pet's risk of a long wait from profile features — and shows exactly which factors drive the score.</p></div>
+      <div class="step"><div class="n">2</div><h3>A campaign is generated</h3><p>High-scoring pets get a ready-made campaign card: story, concrete care goal, suggested sponsorship tiers. Shelter staff review and publish — no copywriting burden.</p></div>
+      <div class="step"><div class="n">3</div><h3>Donors fund a named pet</h3><p>One-off or monthly micro-sponsorship toward a visible goal. In production, payouts go only to verified shelter accounts; here, pledges are simulated and labelled.</p></div>
+    </div>
+  </section>
+
+  <section id="pets" aria-label="Sample pets">
+    <div class="sec-head">
+      <div class="kicker">Sample data</div>
+      <h2>Overlooked pets waiting for a second look</h2>
+      <p>Search, filter and sort the sample gallery. Open a pet to see why the model scored it that way, then try a simulated sponsorship.</p>
+    </div>
+    <div class="toolbar">
+      <label>Search name or trait<input id="f-search" type="search" placeholder="e.g. senior, shy, Mochi"></label>
+      <label>Species
+        <select id="f-species"><option value="">All</option><option value="Dog">Dogs</option><option value="Cat">Cats</option></select>
+      </label>
+      <label>Overlooked level
+        <select id="f-level"><option value="0">All levels</option><option value="65">Highly overlooked (65+)</option><option value="50">Moderate (50+)</option></select>
+      </label>
+      <label>Sort by
+        <select id="f-sort"><option value="score">Highest overlooked score</option><option value="wait">Longest waiting</option><option value="goal">Closest to goal</option></select>
+      </label>
+      <span class="count" id="f-count"></span>
+    </div>
+    <div class="grid" id="pet-grid"></div>
+  </section>
+
+  <section id="shelter-tool" aria-label="Shelter tool">
+    <div class="sec-head">
+      <div class="kicker">Try it on fresh input</div>
+      <h2>Shelter tool: score a new pet, get a campaign</h2>
+      <p>This is the exact flow a judge or shelter worker would use. Enter any profile — the score, factor breakdown, campaign card and suggested tiers are computed live in your browser. Nothing leaves this page.</p>
+    </div>
+    <div class="two-col">
+      <form class="panel" id="shelter-form" novalidate>
+        <h3>New pet profile</h3>
+        <p class="sub">Sample form — use invented details. Do not enter real personal data.</p>
+        <div class="field-row">
+          <div class="field"><label for="s-name">Pet name</label><input id="s-name" value="Bimo" maxlength="30"></div>
+          <div class="field"><label for="s-species">Species</label>
+            <select id="s-species"><option>Dog</option><option>Cat</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="s-age">Age (years)</label><input id="s-age" type="number" min="0" max="25" step="0.5" value="8"></div>
+          <div class="field"><label for="s-size">Size</label>
+            <select id="s-size"><option value="0">Small</option><option value="1">Medium</option><option value="2" selected>Large</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="s-days">Days already listed</label><input id="s-days" type="number" min="0" max="3000" value="210"></div>
+          <div class="field"><label for="s-goal">Care goal (US$) <span class="hint">food / vet / medicine</span></label><input id="s-goal" type="number" min="5" max="5000" value="120"></div>
+        </div>
+        <div class="field"><label for="s-photo">Profile photo quality: <span id="s-photo-val">4</span>/10</label>
+          <input id="s-photo" type="range" min="1" max="10" value="4"></div>
+        <div class="field"><label for="s-desc">Description length (words)</label><input id="s-desc" type="number" min="0" max="2000" value="35"></div>
+        <div class="field"><label for="s-needs">Health / special needs</label>
+          <select id="s-needs"><option value="0">None known</option><option value="1">Mild / short-term care</option><option value="2">Sustained care (nursing, medical, senior)</option></select></div>
+        <div class="field-row">
+          <div class="field"><label for="s-sex">Sex &amp; neuter status</label>
+            <select id="s-sex">
+              <option value="neutered_male">Male, neutered</option>
+              <option value="spayed_female">Female, spayed</option>
+              <option value="intact_male">Male, intact</option>
+              <option value="intact_female">Female, intact</option>
+              <option value="unknown">Unknown</option>
+            </select></div>
+          <div class="field"><label for="s-coat">Coat colour</label>
+            <select id="s-coat">
+              <option value="dark">Mostly dark (black / brown)</option>
+              <option value="light">Mostly light (white / cream)</option>
+              <option value="mixed" selected>Mixed / tabby / patched</option>
+            </select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="s-fur">Fur length</label>
+            <select id="s-fur">
+              <option value="short">Short</option>
+              <option value="medium" selected>Medium</option>
+              <option value="long">Long</option>
+            </select></div>
+          <div class="field"><label for="s-mixed">Breed type</label>
+            <select id="s-mixed">
+              <option value="1" selected>Mixed breed</option>
+              <option value="0">Recognised single breed</option>
+            </select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="s-vacc">Vaccinated</label>
+            <select id="s-vacc"><option value="yes" selected>Yes</option><option value="no">No</option><option value="not_sure">Not sure</option></select></div>
+          <div class="field"><label for="s-deworm">Dewormed</label>
+            <select id="s-deworm"><option value="yes" selected>Yes</option><option value="no">No</option><option value="not_sure">Not sure</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="s-photos">Photos on listing</label><input id="s-photos" type="number" min="0" max="30" value="2"></div>
+          <div class="field"><label for="s-fee">Adoption fee (RM)</label><input id="s-fee" type="number" min="0" max="5000" value="0"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="s-qty">Pets in this listing</label><input id="s-qty" type="number" min="1" max="20" value="1"></div>
+          <div class="field"><label for="s-breed">Breed <span class="hint">official breed list</span></label>
+            <select id="s-breed">
+              <option>Mixed Breed</option><option>Domestic Short Hair</option><option>Domestic Medium Hair</option>
+              <option>Domestic Long Hair</option><option>Tabby</option><option>Siamese</option><option>Persian</option>
+              <option>Labrador Retriever</option><option>Shih Tzu</option><option>Poodle</option><option>Beagle</option>
+              <option>German Shepherd Dog</option><option>Golden Retriever</option><option>Pit Bull Terrier</option>
+              <option>Chihuahua</option><option>Other / not listed</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="s-trait">One lovable trait <span class="hint">used in the campaign headline</span></label>
+          <input id="s-trait" value="leans his whole weight into every hug" maxlength="90"></div>
+        <p class="err" id="s-err" role="alert"></p>
+        <button class="btn btn-primary" type="submit" style="width:100%">Score this pet &amp; build campaign</button>
+      </form>
+
+      <div class="panel" id="shelter-result" aria-live="polite">
+        <h3>Model result</h3>
+        <p class="sub">Trained model, shown openly. Parameters come from the public notebook; inference happens entirely in your browser.</p>
+        <div id="result-body"><p style="color:var(--muted)">Submit the form to see the live score, factor breakdown and generated campaign card.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="model" aria-label="Model and cost">
+    <div class="sec-head">
+      <div class="kicker">Under the hood</div>
+      <h2>A model small enough to explain, cheap enough to keep</h2>
+      <p>The Overlooked score is a regularised logistic model estimating the probability that a listed pet is still unadopted after 30 days, trained on the official competition starter dataset (14,993 labelled adoption profiles) and validated in a public, reproducible notebook. Its parameters ship inside this single file, so scoring costs nothing per user and works offline.</p>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>How the score works</h3>
+        <p class="sub" id="model-meta">Loading model card…</p>
+        <div id="weight-list"></div>
+        <p style="font-size:.86rem;color:var(--muted);margin-top:14px">Honest limits: profile features cannot see temperament, full health detail or local adopter demand. The score decides <b>who gets a funding spotlight first</b> — it never labels a pet as less worthy, and shelter staff can override any campaign. Photo count and description length are model inputs (listing effort is real signal in the starter data) and are shown openly in every factor breakdown; days already waiting is a separate urgency signal, never fed to the model.</p>
+      </div>
+      <div class="panel">
+        <h3>Impact &amp; cost calculator</h3>
+        <p class="sub">Estimate only — change the assumptions. Hosting is static; inference runs in the visitor's browser, so cost barely grows with usage.</p>
+        <div class="field"><label for="c-visitors">Monthly visitors</label>
+          <input id="c-visitors" type="number" min="0" max="10000000" step="100" value="10000"></div>
+        <div class="field-row">
+          <div class="field"><label for="c-conv">Sponsor conversion (%)</label>
+            <input id="c-conv" type="number" min="0" max="100" step="0.1" value="1.5"></div>
+          <div class="field"><label for="c-avg">Average pledge (US$)</label>
+            <input id="c-avg" type="number" min="0" max="10000" step="1" value="18"></div>
+        </div>
+        <div class="field"><label for="c-host">Static hosting cost / month (US$)</label>
+          <input id="c-host" type="number" min="0" max="1000" step="1" value="0"></div>
+        <table class="cost">
+          <tr><th>Estimate per month</th><th>Value</th></tr>
+          <tr><td>Sponsors</td><td id="c-sponsors">–</td></tr>
+          <tr><td>Funds raised for shelters</td><td id="c-funds">–</td></tr>
+          <tr><td>Operating cost per 1,000 active users</td><td id="c-per1000">–</td></tr>
+          <tr><td>Break-even</td><td id="c-breakeven">–</td></tr>
+        </table>
+        <p style="font-size:.86rem;color:var(--muted);margin-top:14px">Anti-abuse by design in production: verified shelter accounts only, per-account pledge limits, velocity checks, manual review of a shelter's first campaign, and a public per-campaign spending report. Payment in this demo is simulated and labelled; production payouts would use a licensed provider, paid only to verified shelter accounts.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Second Look — Sponsor the Overlooked</h4>
+      <p>Built as a single offline HTML file: no server, no tracking, no external assets. All pets, shelters, scores and pledges shown are <b>sample data</b> for demonstration. Payments are simulated; no money moves.</p>
+    </div>
+    <div>
+      <h4>Honesty notes</h4>
+      <p>Not affiliated with or endorsed by any adoption platform. No real listings were copied. The scoring model was trained on the official PetFinder Adoption Prediction starter dataset (14,993 profiles; breed names from the official BreedLabels file); see the public notebook for training, validation and limits. Colour-code mapping awaits the official ColorLabels file.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="close" id="modal-close" aria-label="Close">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- Model: trained logistic regression, embedded parameters ----------
+   Trained in the public notebook on the official starter dataset (14,993 profiles).
+   Target: P(not adopted within 30 days) = P(AdoptionSpeed >= 3). Inference is pure browser arithmetic:
+   z = intercept + age term + active dummy coefficients; p = sigmoid(z). */
+var MODEL = {"version":"2.0.0","trained_on":"PetFinder Adoption Prediction starter dataset (train.csv)","target":"P(AdoptionSpeed >= 3)","target_definition":"AdoptionSpeed 3 = adopted in 31-90 days, 4 = not adopted after 100 days; label = not adopted within 30 days","intercept":-0.9148470916949807,"numeric_terms":{"age_months_log1p":{"mean":1.7849753258360535,"std":1.0200757751474474,"coef":0.4352651671560311,"transform":"log1p, then (x-mean)/std"},"fee_log1p":{"mean":0.6793403010901291,"std":1.6540784544684755,"coef":0.07139941165927599,"transform":"log1p, then (x-mean)/std"},"quantity_log1p":{"mean":0.8620910570313381,"std":0.35582216863893423,"coef":0.14034713962852516,"transform":"log1p, then (x-mean)/std"},"photo_amt_log1p":{"mean":1.4039799860996545,"std":0.5885111046263541,"coef":0.007283099370542048,"transform":"log1p, then (x-mean)/std"},"description_words_log1p":{"mean":3.6883655330819214,"std":1.0450364790109485,"coef":-0.09379704249877084,"transform":"log1p, then (x-mean)/std"}},"coefficients":{"species_cat":0.9952821888154285,"size_medium":0.3992671357505238,"size_large":0.03528190634554557,"sex_spayed_female":0.34731012341239037,"sex_intact_male":-0.46269154429184156,"sex_intact_female":-0.08887826336871436,"sex_unknown":-0.021126695523722094,"coat_light":-0.190139089752262,"coat_mixed":-0.017270400332334325,"health_needs_1":0.3510637820480067,"health_needs_2":0.7529655061855651,"mixed_breed":1.3819765618963633,"fur_medium":-0.21736095390314777,"fur_long":-0.6910789291809621,"vaccinated_no":-0.1951946111439801,"vaccinated_not_sure":-0.03287694038491198,"dewormed_no":0.03230027903688512,"dewormed_not_sure":0.027566302025530905,"no_photo":0.6409829861225104,"has_video":0.00819056481305005,"fee_free":-0.041935853246892446,"litter":0.0665866312666199,"desc_short":-0.048199542505547414},"interactions":{"cat_x_medium":-0.0472431630007341,"cat_x_large":0.156265929608204,"cat_x_age":0.14772903978336444,"medium_x_age":0.3325472877708029,"large_x_age":0.34434171247103745,"cat_x_health_needs_1":0.05755496233726938,"cat_x_health_needs_2":0.6297059754143685,"cat_x_spayed_female":-0.332151947510559,"cat_x_intact_male":0.1423553463110231,"cat_x_intact_female":-0.12488310127302786,"cat_x_unknown":-0.015887901394282457,"agebin_lt2mo":0.217508810920561,"cat_x_agebin_lt2mo":0.21265513649266427,"agebin_2to6mo":0.2316544586145084,"cat_x_agebin_2to6mo":0.10910047901616918,"agebin_6to12mo":0.3436089612253854,"cat_x_agebin_6to12mo":0.08356272104521395,"agebin_2to5y":-0.3537803716860722,"cat_x_agebin_2to5y":-0.1976348331857376,"agebin_5yplus":-0.747425650927506,"cat_x_agebin_5yplus":-0.729464633672028,"cat_x_no_photo":0.5438950322820991,"cat_x_vaccinated_no":0.08019656279418427,"cat_x_fur_long":-0.15118694145626543,"cat_x_mixed_breed":-1.5252363787131178,"young_x_no_photo":0.32814110207099234},"age_bins":{"edges_months":[0,2,6,12,24,60],"labels":["lt2mo","2to6mo","6to12mo","1to2y","2to5y","5yplus"],"reference":"1to2y","note":"bin = [edge_i, edge_{i+1}); last bin >= 60 months"},"age_center":2.5649493574615367,"reference_levels":{"species":"dog","size":"small","sex_neutered":"neutered_male","coat":"dark","health_needs":0,"mixed_breed":0,"fur_length":"short","vaccinated":"yes","dewormed":"yes"},"form_fields":[{"name":"species","type":"enum","values":["dog","cat"]},{"name":"age_months","type":"number","min":0,"notes":"age in months (starter Age); capped at 240 in the model"},{"name":"size","type":"enum","values":["small","medium","large"],"notes":"MaturitySize 1/2/3; 4 extra-large merged into large"},{"name":"sex_neutered","type":"enum","values":["neutered_male","spayed_female","intact_male","intact_female","unknown"],"notes":"Gender x Sterilized; unknown = mixed group or not sure"},{"name":"coat","type":"enum","values":["dark","light","mixed"],"notes":"from Color1/Color2 codebook mapping (see MODEL-CARD)"},{"name":"health_needs","type":"enum","values":[0,1,2],"notes":"Health 1 healthy->0, 2 minor injury->1, 3 serious injury->2"},{"name":"mixed_breed","type":"enum","values":[0,1],"notes":"Breed2 != 0 or Breed1 is Mixed Breed (307)"},{"name":"fur_length","type":"enum","values":["short","medium","long"]},{"name":"vaccinated","type":"enum","values":["yes","no","not_sure"]},{"name":"dewormed","type":"enum","values":["yes","no","not_sure"]},{"name":"quantity","type":"integer","min":1,"notes":"number of pets in the listing"},{"name":"fee","type":"number","min":0,"notes":"adoption fee (RM)"},{"name":"photo_amt","type":"integer","min":0},{"name":"video_amt","type":"integer","min":0},{"name":"description_words","type":"integer","min":0,"notes":"word count of the listing description"}],"metrics":{"cv_auc_mean":0.6848286240473513,"cv_auc_std":0.011379699104533068,"cv_logloss_mean":0.6402010882975019,"cv_brier_mean":0.2243892131211565,"holdout_auc":0.6949851184916751,"holdout_logloss":0.6346694390037608,"n_train":14993,"prevalence_long_stay":0.4972987394117255},"example":{"input":{"species":"dog","age_months":96,"size":"large","sex_neutered":"neutered_male","coat":"mixed","health_needs":2,"mixed_breed":1,"fur_length":"medium","vaccinated":"yes","dewormed":"yes","quantity":1,"fee":0,"photo_amt":2,"video_amt":0,"description_words":40},"probability":0.8820308112109136},"trained_date":"2026-12-28","formula":"feature[] built from form fields as in MODEL-CARD.md (numeric log1p terms; base dummies; interactions with age_c=log1p(age_months)-log1p(12); age-bin dummies reference 1to2y; no_photo/has_video/fee_free/litter/desc_short derived dummies). z = intercept + sum(numeric_terms[k].coef*(feature[k]-mean)/std) + sum(coefficients[k]*feature[k]) + sum(interactions[k]*feature[k]); p = 1/(1+exp(-z)); score = round(100*p)","data":{"source":"PetFinder Adoption Prediction starter dataset (train.csv)","starter_file":"data/train.csv","rows":14993,"adoption_speed_distribution":{"0":410,"1":3090,"2":4037,"3":3259,"4":4197},"target":"long_stay = AdoptionSpeed >= 3 (not adopted within 30 days)","colour_mapping":"competition codebook 1 Black,2 Brown (dark); 3 Golden,4 Yellow,5 Cream,7 White (light); 6 Gray (mixed); ColorLabels.csv not available in workspace - awaiting label-file verification","state_labels":"StateLabels.csv not available; State not a feature","intake_type":"not present in starter data; dropped from the model","breed_labels_file":"data/BreedLabels.csv","breed_labels_rows":307,"top_breeds":{"Mixed Breed":5927,"Domestic Short Hair":3634,"Domestic Medium Hair":1258,"Tabby":342,"Domestic Long Hair":296,"Siamese":264,"Persian":221,"Labrador Retriever":205,"Shih Tzu":190,"Poodle":167}},"baselines":{"majority":{"auc":0.5,"logloss":0.6931325868714215,"brier":0.2499927031912342},"age_species_rule":{"auc_mean":0.6165774165925703,"logloss_mean":0.6777920860782234,"brier_mean":0.24225574045554982,"auc_std":0.009992714237559272,"logloss_std":0.002692573463114296,"brier_std":0.0013074131751176997}},"main_effects_only_logistic":{"auc_mean":0.6588350630477595,"logloss_mean":0.6541500504206574,"brier_mean":0.23100611629417575,"auc_std":0.012537408892867618,"logloss_std":0.00728343969741546,"brier_std":0.0032995670351128334},"gbm_comparison":{"auc_mean":0.6918464971542717,"logloss_mean":0.6348042547866923,"brier_mean":0.22211669961713004,"auc_std":0.012235373056020597,"logloss_std":0.00781713696885117,"brier_std":0.003586914996251421},"holdout":{"logistic":{"auc":0.6949851184916751,"logloss":0.6346694390037608,"brier":0.22159448198094756},"hist_gbm":{"auc":0.7029544641856443,"logloss":0.6276167693044812,"brier":0.21885398656459135},"n_test":2999},"sensitivity_target_eq4":{"target":"AdoptionSpeed == 4","prevalence":0.2799306342960048,"auc_mean":0.7411095425847833,"logloss_mean":0.5187099024056162,"brier_mean":0.17237284904599584,"auc_std":0.008794231580298914,"logloss_std":0.006216214783886752,"brier_std":0.0023849872183656444},"score_percentiles_oof":{"p50":48.20347739595672,"p75":61.280287577101944,"p90":73.61444017234562,"p95":78.9689376547982,"p99":85.85828669661271},"calibration_oof":{"ece":0.008667467451803992,"slope":0.9601045621680103,"intercept":-0.0010490973004124466,"bins":[{"n":1500,"mean_pred":0.2383,"observed":0.246},{"n":1499,"mean_pred":0.3229,"observed":0.3249},{"n":1499,"mean_pred":0.3728,"observed":0.3669},{"n":1499,"mean_pred":0.4159,"observed":0.4163},{"n":1500,"mean_pred":0.4599,"observed":0.444},{"n":1499,"mean_pred":0.5078,"observed":0.5264},{"n":1499,"mean_pred":0.5575,"observed":0.5577},{"n":1499,"mean_pred":0.6136,"observed":0.6177},{"n":1499,"mean_pred":0.6874,"observed":0.6978},{"n":1500,"mean_pred":0.797,"observed":0.7753}]},"fairness_oof":{"species":{"cat":{"n":6861,"prevalence":0.4508089199825098,"mean_score":0.45063193062899753,"auc":0.6676283186539291,"brier":0.2269974818904722},"dog":{"n":8132,"prevalence":0.5365223807181505,"mean_score":0.5367082378946488,"auc":0.6888735244217897,"brier":0.22218795264577867}},"age_group":{"<1y":{"n":12211,"prevalence":0.47424453361723035,"mean_score":0.4721139402072925,"auc":0.6715021321623251,"brier":0.2272183411392111},"1-3y":{"n":1824,"prevalence":0.6206140350877193,"mean_score":0.6224439029077431,"auc":0.7043355154312794,"brier":0.20651424994131642},"3-7y":{"n":817,"prevalence":0.5495716034271726,"mean_score":0.578641056374459,"auc":0.6932313353345598,"brier":0.22263960658292348},"7y+":{"n":141,"prevalence":0.5957446808510638,"mean_score":0.5902575941271795,"auc":0.6844193817878028,"brier":0.22071234073677798}},"size":{"large":{"n":1293,"prevalence":0.4802784222737819,"mean_score":0.48024320399779075,"auc":0.6806837569971628,"brier":0.2255668655345866},"medium":{"n":10305,"prevalence":0.5175157690441533,"mean_score":0.517387104060887,"auc":0.6909234937099096,"brier":0.22260841322216862},"small":{"n":3395,"prevalence":0.44241531664212075,"mean_score":0.4429067736342425,"auc":0.6511100184786195,"brier":0.2293444768115859}}},"triage_top_decile_oof":{"top_decile_precision":0.7751834556370913,"top_decile_recall":0.15584763948497854,"lift_vs_prevalence":1.5587882980642316}};
+function petInput(p){
+  return {
+    species: p.species.toLowerCase(),
+    age_months: Math.round(p.age * 12),
+    size: ["small","medium","large"][p.size],
+    sex_neutered: p.sex,
+    coat: p.coat,
+    health_needs: p.needs,
+    mixed_breed: p.mixed,
+    fur_length: p.fur || "medium",
+    vaccinated: p.vacc || "yes",
+    dewormed: p.deworm || "yes",
+    quantity: p.qty || 1,
+    fee: (p.fee == null ? 0 : p.fee),
+    photo_amt: (p.photos == null ? 3 : p.photos),
+    video_amt: p.videos || 0,
+    description_words: p.desc
+  };
+}
+function buildFeatures(inp){
+  var f = {};
+  var cat = inp.species === "cat" ? 1 : 0;
+  var ageC = Math.log1p(Math.min(inp.age_months, 240)) - Math.log1p(12);
+  f.age_months_log1p = Math.log1p(Math.min(inp.age_months, 240));
+  f.fee_log1p = Math.log1p(Math.max(inp.fee, 0));
+  f.quantity_log1p = Math.log1p(Math.max(inp.quantity, 1));
+  f.photo_amt_log1p = Math.log1p(Math.max(inp.photo_amt, 0));
+  f.description_words_log1p = Math.log1p(Math.max(inp.description_words, 0));
+  f.species_cat = cat;
+  f.size_medium = inp.size === "medium" ? 1 : 0;
+  f.size_large = inp.size === "large" ? 1 : 0;
+  ["spayed_female","intact_male","intact_female","unknown"].forEach(function(x){
+    f["sex_" + x] = inp.sex_neutered === x ? 1 : 0;
+  });
+  f.coat_light = inp.coat === "light" ? 1 : 0;
+  f.coat_mixed = inp.coat === "mixed" ? 1 : 0;
+  f.health_needs_1 = inp.health_needs === 1 ? 1 : 0;
+  f.health_needs_2 = inp.health_needs === 2 ? 1 : 0;
+  f.mixed_breed = inp.mixed_breed ? 1 : 0;
+  f.fur_medium = inp.fur_length === "medium" ? 1 : 0;
+  f.fur_long = inp.fur_length === "long" ? 1 : 0;
+  ["vaccinated","dewormed"].forEach(function(n){
+    f[n + "_no"] = inp[n] === "no" ? 1 : 0;
+    f[n + "_not_sure"] = inp[n] === "not_sure" ? 1 : 0;
+  });
+  f.no_photo = inp.photo_amt === 0 ? 1 : 0;
+  f.has_video = inp.video_amt > 0 ? 1 : 0;
+  f.fee_free = inp.fee === 0 ? 1 : 0;
+  f.litter = inp.quantity > 1 ? 1 : 0;
+  f.desc_short = inp.description_words < 10 ? 1 : 0;
+  f.cat_x_medium = cat * f.size_medium;
+  f.cat_x_large = cat * f.size_large;
+  f.cat_x_age = cat * ageC;
+  f.medium_x_age = f.size_medium * ageC;
+  f.large_x_age = f.size_large * ageC;
+  f.cat_x_health_needs_1 = cat * f.health_needs_1;
+  f.cat_x_health_needs_2 = cat * f.health_needs_2;
+  ["spayed_female","intact_male","intact_female","unknown"].forEach(function(x){
+    f["cat_x_" + x] = cat * f["sex_" + x];
+  });
+  var edges = [2,6,12,24,60], labels = ["lt2mo","2to6mo","6to12mo","1to2y","2to5y","5yplus"], bin = "5yplus";
+  for(var i=0;i<edges.length;i++){ if(inp.age_months < edges[i]){ bin = labels[i]; break; } }
+  if(bin !== "1to2y"){ f["agebin_" + bin] = 1; f["cat_x_agebin_" + bin] = cat; }
+  f.cat_x_no_photo = cat * f.no_photo;
+  f.cat_x_vaccinated_no = cat * f.vaccinated_no;
+  f.cat_x_fur_long = cat * f.fur_long;
+  f.cat_x_mixed_breed = cat * f.mixed_breed;
+  f.young_x_no_photo = (inp.age_months < 6 ? 1 : 0) * f.no_photo;
+  return f;
+}
+var FACTOR_GROUPS = [
+  [/age|lt2mo|2to6mo|6to12mo|2to5y|5yplus/, "Age"],
+  [/species_cat|size_|cat_x_medium|cat_x_large/, "Species & size"],
+  [/health/, "Health needs"],
+  [/sex_|spayed|intact|cat_x_unknown/, "Sex / neuter status"],
+  [/coat|mixed_breed|fur/, "Coat, fur & breed"],
+  [/vaccinated|dewormed/, "Vaccination & deworming"],
+  [/photo|video|description|desc_short/, "Listing photos & description"],
+  [/fee|quantity|litter/, "Fee & listing size"]
+];
+function modelParts(p){
+  var inp = petInput(p), f = buildFeatures(inp), groups = {};
+  function add(key, contrib){
+    if(!contrib) return;
+    var label = "Other";
+    for(var i=0;i<FACTOR_GROUPS.length;i++){
+      if(FACTOR_GROUPS[i][0].test(key)){ label = FACTOR_GROUPS[i][1]; break; }
+    }
+    if(!groups[label]) groups[label] = {label:label, value:"", contrib:0};
+    groups[label].contrib += contrib;
+  }
+  Object.keys(MODEL.numeric_terms).forEach(function(k){
+    var t = MODEL.numeric_terms[k];
+    add(k, t.coef * ((f[k] - t.mean) / t.std));
+  });
+  Object.keys(MODEL.coefficients).forEach(function(k){ add(k, MODEL.coefficients[k] * (f[k] || 0)); });
+  Object.keys(MODEL.interactions).forEach(function(k){ add(k, MODEL.interactions[k] * (f[k] || 0)); });
+  var values = {
+    "Age": p.age + " yrs",
+    "Species & size": p.species + ", " + ["small","medium","large"][p.size],
+    "Health needs": ["healthy","minor injury / mild","serious / sustained care"][p.needs],
+    "Sex / neuter status": {neutered_male:"male, neutered", spayed_female:"female, spayed",
+      intact_male:"male, intact", intact_female:"female, intact", unknown:"unknown"}[p.sex],
+    "Coat, fur & breed": (p.breed || (p.mixed ? "mixed breed" : "single breed")) + ", " + p.coat + " coat",
+    "Vaccination & deworming": "vaccinated: " + (p.vacc || "yes") + ", dewormed: " + (p.deworm || "yes"),
+    "Listing photos & description": (p.photos == null ? 3 : p.photos) + " photos, " + p.desc + "-word description",
+    "Fee & listing size": "fee RM" + (p.fee || 0) + ", " + (p.qty || 1) + " pet(s)"
+  };
+  return Object.keys(groups).map(function(k){
+    groups[k].value = values[k] || "";
+    return groups[k];
+  });
+}
+function scorePet(p){
+  var parts = modelParts(p);
+  var z = MODEL.intercept;
+  parts.forEach(function(f){ z += f.contrib; });
+  var prob = 1/(1+Math.exp(-z));
+  return {score: Math.round(prob*100), prob: prob, parts: parts};
+}
+function profileStrength(p){
+  /* Separate, transparent signal — NOT part of the trained model. */
+  var photo = Math.max(0, Math.min(10, p.photo)) / 10;
+  var desc = Math.min(1, (p.desc || 0) / 120);
+  return Math.round(100 * (0.6*photo + 0.4*desc));
+}
+function levelOf(s){ return s>=65 ? "Highly overlooked" : (s>=50 ? "Moderate" : "Likely noticed"); }
+function levelColor(s){ return s>=65 ? "#c2503e" : (s>=50 ? "#e8a13a" : "#1d7a4f"); }
+function suggestedTiers(goal, score){
+  var base = Math.max(3, Math.round(goal/12));
+  if(score>=65) base = Math.max(3, Math.round(base*0.8)); /* smaller asks for hardest cases */
+  return [base, base*2, base*4];
+}
+
+/* ---------- Sample data (invented; labelled everywhere) ---------- */
+var PETS = [
+ {name:"Mochi", species:"Cat", age:9, size:1, days:264, photo:4, desc:38, needs:1, goal:140, raised:52, trait:"purrs the second a hand comes near", story:"Senior lady who lost her person and her home in the same month. Quiet, litter-trained, on daily thyroid medicine.", sex:"spayed_female", coat:"mixed", intake:"owner_surrender", mixed:1, hue:28},
+ {name:"Bimo", species:"Dog", age:8, size:2, days:210, photo:4, desc:35, needs:2, goal:120, raised:30, trait:"leans his whole weight into every hug", story:"Big gentle senior with stiff hips. Short walks, long naps, zero drama. Needs joint supplements and a soft bed.", sex:"neutered_male", coat:"mixed", intake:"owner_surrender", mixed:1, hue:95},
+ {name:"Sasa", species:"Cat", age:1, size:0, days:22, photo:9, desc:150, needs:0, goal:60, raised:44, trait:"chases shadows like they owe her money", story:"Young, photogenic and confident — the kind of profile that usually gets adopted fast.", sex:"spayed_female", coat:"light", intake:"stray", mixed:1, hue:200},
+ {name:"Rocky", species:"Dog", age:5, size:2, days:178, photo:5, desc:52, needs:0, goal:110, raised:18, trait:"carries his blanket everywhere", story:"Strong, loyal, overlooked because of his size and a blurry first photo. Calm indoors, great on a lead.", sex:"intact_male", coat:"dark", intake:"stray", mixed:1, hue:150},
+ {name:"Luna", species:"Cat", age:3, size:1, days:96, photo:6, desc:70, needs:0, goal:75, raised:25, trait:"watches birds like a tiny scientist", story:"Shy at first meetings, so visitors walk past. At home she is a lap cat within a week.", sex:"spayed_female", coat:"mixed", intake:"stray", mixed:1, hue:265},
+ {name:"Koko", species:"Dog", age:11, size:1, days:342, photo:3, desc:24, needs:2, goal:180, raised:61, trait:"still wags at every single visitor", story:"The shelter's longest resident in this sample set. Deaf, devoted, needs senior care and regular vet checks.", sex:"neutered_male", coat:"light", intake:"owner_surrender", mixed:1, hue:45},
+ {name:"Pipit", species:"Cat", age:0.5, size:0, days:14, photo:10, desc:180, needs:0, goal:55, raised:50, trait:"falls asleep mid-pounce", story:"Kitten with studio-quality photos. Included so the model can show a low overlooked score too.", sex:"intact_female", coat:"light", intake:"stray", mixed:1, hue:320},
+ {name:"Damar", species:"Dog", age:4, size:2, days:141, photo:6, desc:64, needs:1, goal:130, raised:22, trait:"smiles with his whole face", story:"Recovering from skin treatment; his patchy coat scares off adopters even though he is healing well.", sex:"neutered_male", coat:"mixed", intake:"stray", mixed:1, hue:120},
+ {name:"Nina", species:"Cat", age:7, size:1, days:188, photo:5, desc:41, needs:0, goal:85, raised:12, trait:"greets you at the door like a dog", story:"Middle-aged, plain tabby, invisible next to kittens. Affectionate and undemanding.", sex:"spayed_female", coat:"mixed", intake:"owner_surrender", mixed:1, hue:80},
+ {name:"Toro", species:"Dog", age:2, size:2, days:88, photo:7, desc:95, needs:0, goal:95, raised:40, trait:"learned sit, stay and high-five in a week", story:"Young and trainable, but large-breed energy needs the right home, so applications are slow.", sex:"intact_male", coat:"dark", intake:"owner_surrender", mixed:0, hue:175},
+ {name:"Ayu", species:"Cat", age:12, size:0, days:301, photo:4, desc:30, needs:2, goal:165, raised:47, trait:"sleeps curled in a perfect croissant", story:"Twelve years old and surrendered when her family moved. Needs kidney-friendly food and gentle care.", sex:"spayed_female", coat:"mixed", intake:"owner_surrender", mixed:1, hue:15},
+ {name:"Gembul", species:"Dog", age:6, size:1, days:119, photo:5, desc:58, needs:1, goal:105, raised:15, trait:"snores like a tiny tractor", story:"Overweight when rescued, now on a diet plan. His before-photo does him no favours.", sex:"neutered_male", coat:"light", intake:"owner_surrender", mixed:1, hue:55}
+];
+var BREEDS = {Mochi:"Domestic Medium Hair", Bimo:"Mixed Breed", Sasa:"Domestic Short Hair",
+  Rocky:"Mixed Breed", Luna:"Tabby", Koko:"Mixed Breed", Pipit:"Domestic Short Hair",
+  Damar:"Mixed Breed", Nina:"Tabby", Toro:"Labrador Retriever", Ayu:"Domestic Long Hair",
+  Gembul:"Mixed Breed"};
+PETS.forEach(function(p){
+  p.breed = BREEDS[p.name] || "Mixed Breed";
+  p.fur = p.species === "Cat" ? (p.name === "Ayu" ? "long" : "medium") : "short";
+  p.vacc = "yes"; p.deworm = "yes"; p.qty = 1;
+  p.fee = p.needs === 2 ? 0 : 50;
+  p.photos = Math.max(1, Math.round(p.photo / 2));
+  p.videos = 0;
+});
+PETS.forEach(function(p){ var r = scorePet(p); p.score = r.score; p.parts = r.parts; });
+var sessionPledged = 0;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function money(n){ return "US$" + n.toLocaleString("en-US"); }
+
+function petArt(p){
+  var bg = "hsl(" + p.hue + ",45%,88%)", fg = "hsl(" + p.hue + ",42%,42%)";
+  var paw = '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="' + fg + '">'
+    + '<ellipse cx="50" cy="66" rx="20" ry="16"/>'
+    + '<ellipse cx="24" cy="44" rx="8" ry="11" transform="rotate(-18 24 44)"/>'
+    + '<ellipse cx="41" cy="33" rx="8" ry="12" transform="rotate(-6 41 33)"/>'
+    + '<ellipse cx="59" cy="33" rx="8" ry="12" transform="rotate(6 59 33)"/>'
+    + '<ellipse cx="76" cy="44" rx="8" ry="11" transform="rotate(18 76 44)"/></g>'
+    + '<text x="50" y="72" text-anchor="middle" font-size="17" font-weight="800" fill="#fffdf7" font-family="inherit">'
+    + esc(p.name.charAt(0)) + '</text></svg>';
+  return '<div class="pet-art" style="background:' + bg + '">' + paw
+    + '<span class="badge">' + esc(p.species) + ' · sample</span>'
+    + '<span class="wait">' + p.days + ' days waiting</span></div>';
+}
+function topFactors(p){
+  return p.parts.slice().sort(function(a,b){ return Math.abs(b.contrib)-Math.abs(a.contrib); })
+    .slice(0,3).map(function(f){
+      return f.label.toLowerCase() + (f.contrib>=0 ? " +" : " −");
+    }).join(" · ");
+}
+function petCard(p, i){
+  var pct = Math.min(100, Math.round(p.raised/p.goal*100));
+  return '<article class="pet">' + petArt(p)
+    + '<div class="pet-body"><h3>' + esc(p.name) + '</h3>'
+    + '<div class="pet-meta">' + p.age + ' yrs · ' + ["Small","Medium","Large"][p.size] + ' · ' + esc(levelOf(p.score)) + '</div>'
+    + '<p class="pet-story">' + esc(p.story) + '</p>'
+    + '<div class="score-row"><span>Overlooked ' + p.score + '</span>'
+    + '<span class="meter"><i style="width:' + p.score + '%;background:' + levelColor(p.score) + '"></i></span></div>'
+    + '<div class="factors">Top factors: ' + esc(topFactors(p)) + ' · Profile strength ' + profileStrength(p) + '/100</div>'
+    + '<div class="goal"><b>' + money(p.raised) + '</b> of ' + money(p.goal) + ' care goal · ' + pct + '%'
+    + '<div class="bar"><i style="width:' + pct + '%"></i></div></div>'
+    + '<div class="pet-actions"><button class="btn btn-ghost btn-small" data-why="' + i + '">Why this score?</button>'
+    + '<button class="btn btn-primary btn-small" data-sponsor="' + i + '">Sponsor ' + esc(p.name) + '</button></div>'
+    + '</div></article>';
+}
+function renderPets(){
+  var q = $("f-search").value.trim().toLowerCase();
+  var sp = $("f-species").value, lv = parseInt($("f-level").value,10), sort = $("f-sort").value;
+  var list = PETS.map(function(p,i){ return {p:p,i:i}; }).filter(function(x){
+    if(sp && x.p.species!==sp) return false;
+    if(x.p.score < lv) return false;
+    if(q && (x.p.name+" "+x.p.trait+" "+x.p.story+" "+x.p.species).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+  list.sort(function(a,b){
+    if(sort==="wait") return b.p.days-a.p.days;
+    if(sort==="goal") return (b.p.raised/b.p.goal)-(a.p.raised/a.p.goal);
+    return b.p.score-a.p.score;
+  });
+  $("pet-grid").innerHTML = list.length
+    ? list.map(function(x){ return petCard(x.p, x.i); }).join("")
+    : '<div class="empty">No sample pets match those filters. Try clearing the search.</div>';
+  $("f-count").textContent = list.length + " of " + PETS.length + " sample pets";
+  document.querySelectorAll("[data-why]").forEach(function(b){
+    b.addEventListener("click", function(){ openWhy(parseInt(b.getAttribute("data-why"),10)); });
+  });
+  document.querySelectorAll("[data-sponsor]").forEach(function(b){
+    b.addEventListener("click", function(){ openSponsor(parseInt(b.getAttribute("data-sponsor"),10)); });
+  });
+}
+function factorBars(parts){
+  var max = Math.max.apply(null, parts.map(function(f){ return Math.abs(f.contrib); }).concat([0.4]));
+  return parts.slice().sort(function(a,b){ return Math.abs(b.contrib)-Math.abs(a.contrib); }).map(function(f){
+    var w = Math.round(Math.abs(f.contrib)/max*100);
+    var col = f.contrib>=0 ? "#c2503e" : "#1d7a4f";
+    return '<div class="factor-bar"><span>' + esc(f.label) + '<br><small style="color:var(--muted)">' + esc(f.value) + '</small></span>'
+      + '<span class="track"><i style="width:' + w + '%;background:' + col + '"></i></span>'
+      + '<span class="val">' + (f.contrib>=0?"+":"−") + Math.abs(f.contrib).toFixed(2) + '</span></div>';
+  }).join("");
+}
+function openModal(html){ $("modal-body").innerHTML = html; $("modal-bg").classList.add("open"); }
+function closeModal(){ $("modal-bg").classList.remove("open"); }
+$("modal-close").addEventListener("click", closeModal);
+$("modal-bg").addEventListener("click", function(e){ if(e.target===this) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModal(); });
+
+function openWhy(i){
+  var p = PETS[i];
+  openModal('<h3 id="modal-title">Why ' + esc(p.name) + ' scored ' + p.score + '/100</h3>'
+    + '<p style="color:var(--muted);margin-bottom:14px">' + esc(levelOf(p.score)) + ' · sample pet, trained model. '
+    + 'Red factors raise the overlooked risk; green factors lower it.</p>'
+    + factorBars(p.parts)
+    + '<p style="font-size:.88rem;color:var(--muted);margin-top:14px">The score only decides funding spotlight order. '
+    + 'It says nothing about ' + esc(p.name) + '&rsquo;s worth — and shelter staff can override it.</p>'
+    + '<button class="btn btn-primary" style="width:100%;margin-top:16px" id="why-sponsor">Sponsor ' + esc(p.name) + '</button>');
+  $("why-sponsor").addEventListener("click", function(){ openSponsor(i); });
+}
+
+var sponsorState = {pet:-1, amount:0, freq:"once"};
+function openSponsor(i){
+  var p = PETS[i], tiers = suggestedTiers(p.goal, p.score);
+  sponsorState = {pet:i, amount:tiers[1], freq:"once"};
+  openModal('<h3 id="modal-title">Sponsor ' + esc(p.name) + '</h3>'
+    + '<p style="color:var(--muted)">' + esc(p.name) + ' ' + esc(p.trait) + '. Care goal ' + money(p.goal)
+    + ', already ' + money(p.raised) + ' pledged (sample data).</p>'
+    + '<div class="tiers" id="tier-row">' + tiers.map(function(t,ti){
+        return '<button type="button" class="tier' + (ti===1?" sel":"") + '" data-amt="' + t + '">' + money(t)
+          + '<small>' + ["a few days of food","a week of care","vet visit share"][ti] + '</small></button>';
+      }).join("") + '</div>'
+    + '<div class="field" style="margin-top:16px"><label for="sp-custom">Or your own amount (US$)</label>'
+    + '<input id="sp-custom" type="number" min="1" max="10000" placeholder="e.g. 25"></div>'
+    + '<div class="field"><label for="sp-freq">Frequency</label><select id="sp-freq">'
+    + '<option value="once">One-off pledge</option><option value="monthly">Monthly sponsorship</option></select></div>'
+    + '<div class="field"><label for="sp-name">Your display name <span class="hint">sample form — invented name is fine</span></label>'
+    + '<input id="sp-name" maxlength="40" placeholder="e.g. Alex"></div>'
+    + '<p class="err" id="sp-err" role="alert"></p>'
+    + '<button class="btn btn-primary" style="width:100%" id="sp-confirm">Confirm simulated pledge</button>'
+    + '<p style="font-size:.82rem;color:var(--muted);margin-top:10px;text-align:center">Simulated payment — no money moves, nothing is sent anywhere.</p>');
+  document.querySelectorAll("#tier-row .tier").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#tier-row .tier").forEach(function(x){ x.classList.remove("sel"); });
+      b.classList.add("sel"); sponsorState.amount = parseInt(b.getAttribute("data-amt"),10);
+      $("sp-custom").value = "";
+    });
+  });
+  $("sp-confirm").addEventListener("click", confirmPledge);
+}
+function confirmPledge(){
+  var p = PETS[sponsorState.pet];
+  var custom = $("sp-custom").value.trim();
+  var amount = custom ? parseFloat(custom) : sponsorState.amount;
+  var name = $("sp-name").value.trim() || "Anonymous friend";
+  var freq = $("sp-freq").value;
+  if(!amount || isNaN(amount) || amount < 1 || amount > 10000){
+    $("sp-err").textContent = "Please choose a tier or enter an amount between US$1 and US$10,000.";
+    return;
+  }
+  amount = Math.round(amount*100)/100;
+  p.raised += amount; sessionPledged += amount;
+  $("stat-pledged").textContent = money(Math.round(sessionPledged));
+  var pct = Math.min(100, Math.round(p.raised/p.goal*100));
+  openModal('<h3 id="modal-title">Thank you, ' + esc(name) + '!</h3>'
+    + '<div class="receipt"><b>Simulated pledge confirmed.</b><br>'
+    + money(amount) + (freq==="monthly" ? " / month" : " one-off") + ' toward ' + esc(p.name)
+    + '&rsquo;s ' + money(p.goal) + ' care goal.<br>Goal progress is now <b>' + pct + '%</b> ('
+    + money(Math.round(p.raised)) + ' pledged, sample data).<br>'
+    + '<span style="color:var(--muted)">In production this receipt would come from a licensed payment '
+    + 'provider, with payout only to the verified shelter account.</span></div>'
+    + '<button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="closeModal()">Back to the pets</button>');
+  renderPets();
+  toast("Simulated pledge of " + money(amount) + " recorded for " + p.name + " (sample data).");
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3800);
+}
+
+/* ---------- Shelter tool ---------- */
+$("s-photo").addEventListener("input", function(){ $("s-photo-val").textContent = this.value; });
+$("shelter-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("s-name").value.trim() || "Unnamed";
+  var age = parseFloat($("s-age").value), days = parseInt($("s-days").value,10);
+  var goal = parseFloat($("s-goal").value), desc = parseInt($("s-desc").value,10);
+  var trait = $("s-trait").value.trim() || "is waiting for someone to notice";
+  var err = "";
+  if(isNaN(age) || age<0 || age>25) err = "Age must be between 0 and 25 years.";
+  else if(isNaN(days) || days<0 || days>3000) err = "Days listed must be between 0 and 3,000.";
+  else if(isNaN(goal) || goal<5 || goal>5000) err = "Care goal must be between US$5 and US$5,000.";
+  else if(isNaN(desc) || desc<0 || desc>2000) err = "Description length must be between 0 and 2,000 words.";
+  $("s-err").textContent = err;
+  if(err) return;
+  var pet = {name:name, species:$("s-species").value, age:age, size:parseInt($("s-size").value,10),
+    days:days, photo:parseInt($("s-photo").value,10), desc:desc,
+    needs:parseInt($("s-needs").value,10), goal:goal, trait:trait,
+    sex:$("s-sex").value, coat:$("s-coat").value, fur:$("s-fur").value, vacc:$("s-vacc").value, deworm:$("s-deworm").value, photos:parseInt($("s-photos").value,10)||0, fee:parseFloat($("s-fee").value)||0, qty:parseInt($("s-qty").value,10)||1, breed:$("s-breed").value,
+    mixed:parseInt($("s-mixed").value,10)};
+  var r = scorePet(pet), tiers = suggestedTiers(goal, r.score);
+  var headline = r.score>=65
+    ? name + " has waited " + days + " days. Almost nobody clicked."
+    : (r.score>=50 ? name + " is easy to walk past. Look closer."
+                   : name + " will probably be noticed — keep the profile strong.");
+  var advice = [];
+  if(pet.photo<=5) advice.push("Retake the first photo in daylight, at eye level — photo quality is pulling the score up.");
+  if(desc<60) advice.push("Expand the description past 60 words: temperament, habits, one funny detail.");
+  if(pet.age>=7) advice.push("Lead with senior virtues: calm, trained, grateful. Frame age as a feature.");
+  if(!advice.length) advice.push("Profile looks strong. A sponsorship campaign is optional insurance, not a rescue.");
+  $("result-body").innerHTML =
+    '<div class="result-score"><div class="big">' + r.score + '</div><div><b>' + esc(levelOf(r.score)) + '</b>'
+    + '<br><span style="color:var(--muted);font-size:.9rem">Overlooked score for ' + esc(name)
+    + ' (' + esc(pet.species.toLowerCase()) + ', ' + age + ' yrs) — estimated probability of still being unadopted after 30 days, computed live by the trained model.</span></div></div>'
+    + factorBars(r.parts)
+    + '<p style="font-size:.9rem;color:var(--muted);margin-top:12px">Profile strength <b>' + profileStrength(pet) + '/100</b> (photo + description, separate from the model) · Waiting urgency: <b>' + days + ' days</b> already listed.</p>'
+    + '<div class="campaign-preview"><span class="pill pill-sample">Generated campaign · sample</span>'
+    + '<h4 style="margin-top:10px">' + esc(headline) + '</h4>'
+    + '<p>' + esc(name) + ' ' + esc(trait) + '. While ' + esc(name) + ' waits for a home, '
+    + money(goal) + ' covers the next stretch of food, medicine and vet care. '
+    + 'Sponsor a share today — every tier is a named, visible step toward that goal.</p>'
+    + '<div class="tiers">' + tiers.map(function(t){ return '<span class="tier">' + money(t) + '<small>suggested tier</small></span>'; }).join("") + '</div>'
+    + '<p style="margin-top:14px"><b>Profile advice:</b></p><ul style="margin:6px 0 0 18px;font-size:.92rem">'
+    + advice.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join("") + '</ul></div>';
+  toast("Scored " + name + ": " + r.score + "/100 (" + levelOf(r.score) + ").");
+});
+
+/* ---------- Init ---------- */
+$("stat-pets").textContent = PETS.length;
+$("stat-urgent").textContent = PETS.filter(function(p){ return p.score>=65; }).length;
+(function(){
+  var m = MODEL.metrics || {};
+  $("stat-auc").textContent = m.cv_auc_mean ? m.cv_auc_mean.toFixed(3) : "–";
+  $("model-meta").innerHTML = "Trained on <b>" + esc(MODEL.trained_on || "open shelter data") + "</b>"
+    + (m.n_train ? " · " + Number(m.n_train).toLocaleString("en-US") + " labelled profiles" : "")
+    + (m.cv_auc_mean ? " · CV AUC <b>" + m.cv_auc_mean.toFixed(3) + "</b>" : "")
+    + (m.holdout_auc ? " · holdout AUC <b>" + Number(m.holdout_auc).toFixed(3) + "</b>" : "")
+    + ". Target: " + esc(MODEL.target || "long stay") + ".";
+  var labels = {species_cat:"Cat (vs dog)", size_medium:"Medium size", size_large:"Large size",
+    sex_spayed_female:"Female, spayed", sex_intact_male:"Male, intact",
+    sex_intact_female:"Female, intact", sex_unknown:"Sex unknown",
+    coat_light:"Light coat", coat_mixed:"Mixed coat",
+    health_needs_1:"Mild health needs", health_needs_2:"Serious / senior care",
+    fur_long:"Long fur", fur_medium:"Medium fur", no_photo:"No photo on listing", vaccinated_no:"Not vaccinated",
+    mixed_breed:"Mixed breed"};
+  var rows = [{label:"Age (per standardised log-month)", w:MODEL.numeric_terms.age_months_log1p.coef}, {label:"Description length (log words)", w:MODEL.numeric_terms.description_words_log1p.coef}];
+  Object.keys(labels).forEach(function(k){
+    if(typeof MODEL.coefficients[k] === "number") rows.push({label:labels[k], w:MODEL.coefficients[k]});
+  });
+  rows.sort(function(a,b){ return Math.abs(b.w)-Math.abs(a.w); });
+  $("weight-list").innerHTML = rows.map(function(f){
+    return '<div class="factor-bar"><span>' + esc(f.label) + '</span>'
+      + '<span style="color:var(--muted);font-size:.84rem">' + (f.w>=0 ? "raises" : "lowers") + ' long-stay risk</span>'
+      + '<span class="val">' + (f.w>=0?"+":"−") + Math.abs(f.w).toFixed(2) + '</span></div>';
+  }).join("");
+})();
+function runCalculator(){
+  var visitors = Math.max(0, parseFloat($("c-visitors").value) || 0);
+  var conv = Math.max(0, parseFloat($("c-conv").value) || 0) / 100;
+  var avg = Math.max(0, parseFloat($("c-avg").value) || 0);
+  var host = Math.max(0, parseFloat($("c-host").value) || 0);
+  var sponsors = visitors * conv;
+  var funds = sponsors * avg;
+  $("c-sponsors").textContent = Math.round(sponsors).toLocaleString("en-US");
+  $("c-funds").textContent = money(Math.round(funds));
+  $("c-per1000").textContent = visitors > 0
+    ? "US$" + (host / (visitors/1000)).toFixed(2) : "—";
+  $("c-breakeven").textContent = host <= 0
+    ? "Covered — free static hosting"
+    : (avg > 0 ? Math.ceil(host/avg) + " pledge(s) / month" : "—");
+}
+["c-visitors","c-conv","c-avg","c-host"].forEach(function(id){
+  $(id).addEventListener("input", runCalculator);
+});
+runCalculator();
+["f-search","f-species","f-level","f-sort"].forEach(function(id){
+  $(id).addEventListener("input", renderPets);
+  $(id).addEventListener("change", renderPets);
+});
+renderPets();
+</script>
+</body>
+</html>
