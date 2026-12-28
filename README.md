@@ -49,14 +49,14 @@ Built for the PetFinder.my "AI Fur Good" hackathon on Kaggle.
 | `index.html` | The complete demo (single file, offline-capable) |
 | `model.json` | Model weights, metrics and cross-check example (embedded verbatim in `index.html`) |
 | `train_model.py` | Reproducible training pipeline |
-| `notebook-petfinder-model.ipynb` | Executed training notebook |
+| `notebook-kaggle-waitlight.ipynb` | Executed training notebook |
 | `MODEL-CARD.md` | Data, features, metrics, calibration, fairness, limitations |
 | `DEPLOY-CHECKLIST.md` | Step-by-step public deploy checklist |
 
 Kaggle notebook (public):
 https://www.kaggle.com/code/oxvaeth/second-look-overlooked-shelter-pet-risk-model
 
-Live demo: https://second-look-petfinder.pages.dev/
+Live demo: https://waitlight-petfinder.pages.dev/
 Walkthrough video: https://youtu.be/vO8NrX5i8yA
 
 ## Retraining
