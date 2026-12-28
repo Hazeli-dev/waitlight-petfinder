@@ -54,10 +54,10 @@ Built for the PetFinder.my "AI Fur Good" hackathon on Kaggle.
 | `DEPLOY-CHECKLIST.md` | Step-by-step public deploy checklist |
 
 Kaggle notebook (public):
-https://www.kaggle.com/code/oxvaeth/second-look-overlooked-shelter-pet-risk-model
+https://www.kaggle.com/code/oxvaeth/waitlight-overlooked-shelter-pet-risk-model
 
 Live demo: https://waitlight-petfinder.pages.dev/
-Walkthrough video: https://youtu.be/vO8NrX5i8yA
+Walkthrough video: https://youtu.be/cr6iPnMzsyA
 
 ## Retraining
 
