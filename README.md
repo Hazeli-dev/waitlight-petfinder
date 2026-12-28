@@ -1,6 +1,7 @@
-# Second Look — Sponsor the Overlooked
+# Waitlight — Putting the Longest-Waiting Shelter Pets in the Spotlight
 
-A small, transparent fundraising demo for shelter pets that are most likely
+Waitlight puts the longest-waiting shelter pets in the spotlight: a
+small, transparent fundraising demo for shelter pets that are most likely
 to be passed over — older, larger, shy, or simply waiting longest. A
 classical machine-learning model scores each pet's "overlooked risk"
 (0–100) **entirely in the browser**: no server, no API keys, no tracking,
@@ -52,8 +53,11 @@ Built for the PetFinder.my "AI Fur Good" hackathon on Kaggle.
 | `MODEL-CARD.md` | Data, features, metrics, calibration, fairness, limitations |
 | `DEPLOY-CHECKLIST.md` | Step-by-step public deploy checklist |
 
-Kaggle notebook (public): _placeholder — link to be added once the
-notebook is published on Kaggle._
+Kaggle notebook (public):
+https://www.kaggle.com/code/oxvaeth/second-look-overlooked-shelter-pet-risk-model
+
+Live demo: https://second-look-petfinder.pages.dev/
+Walkthrough video: https://youtu.be/vO8NrX5i8yA
 
 ## Retraining
 
@@ -79,6 +83,30 @@ same weights; keep the embedded copy in `index.html` in sync with
   shelter tool turns that into improvement suggestions.
 - No partner shelter yet: impact figures are labelled projections, not
   measured results.
+
+## Sample photo credits
+
+The 12 sample-pet photos embedded in `index.html` are illustrative only
+(sample data, cropped and resized from the originals). Sources and licences,
+verified 28 Dec 2026:
+
+| Pet | Author | Licence | Source |
+|---|---|---|---|
+| Mochi | Tamas Gervai | Pexels License | https://www.pexels.com/photo/old-cat-25309854/ |
+| Sasa | Roy Tanck | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Cat_portrait_(1723636370444).jpg |
+| Luna | AdinaVoicu | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Tabby_cat_with_blue_eyes-3336579.jpg |
+| Pipit | © Marie-Lan Nguyen / Wikimedia Commons | CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/) | https://commons.wikimedia.org/wiki/File:Golden_tabby_and_white_kitten_n02.jpg |
+| Nina | Sebastian Kasten / Wikimedia Commons | CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Bauernkatze.jpg |
+| Ayu | jasminerebecca42 | CC0 1.0 | https://commons.wikimedia.org/wiki/File:White_cat_(26642958043).jpg |
+| Bimo | Muldoonsamuel | CC0 1.0 | https://commons.wikimedia.org/wiki/File:A_Labrador_Retriever_in_Aurora,_Colorado.jpg |
+| Rocky | Schapenlover | Public domain | https://commons.wikimedia.org/wiki/File:Mixed-breed_dog_black_lying.jpg |
+| Koko | 玄史生 | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Old_Dog_Lying_in_Front_of_Gangxi_St._Post_Office,_Keelung_20150316.jpg |
+| Damar | Brett Burton | Public domain | https://commons.wikimedia.org/wiki/File:Male_German_Shepherd_Dog.jpg |
+| Toro | Jacktd / Wikimedia Commons | CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Labrador_Lina.jpg |
+| Gembul | Pharaoh Hound / Wikimedia Commons | CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Golden_Retriever_Sammy.jpg |
+
+CC BY / CC BY-SA photos were cropped and resized; adapted photos remain
+under their respective licences. Code licence (MIT) does not cover the photos.
 
 ## Licence
 

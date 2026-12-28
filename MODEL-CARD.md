@@ -1,4 +1,4 @@
-# Model Card — Second Look overlooked-risk model v2.0.0
+# Model Card — Waitlight overlooked-risk model v2.0.0
 
 ## What it predicts
 
